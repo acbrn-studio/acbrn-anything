@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 //! The browser shell: the eframe web runner and the file picker.
 
 use crate::viewer::{Inbox, Viewer};
@@ -32,7 +32,7 @@ pub fn start() {
                 options,
                 Box::new(|cc| {
                     if let Some(rs) = &cc.wgpu_render_state {
-                        log::info!("most-anything-web: wgpu backend {:?}", rs.adapter.get_info().backend);
+                        log::info!("acbrn-anything-web: wgpu backend {:?}", rs.adapter.get_info().backend);
                     }
                     Viewer::setup(&cc.egui_ctx);
                     let inbox = Inbox::default();
@@ -45,7 +45,7 @@ pub fn start() {
         if let Some(el) = document.get_element_by_id(LOADING_ID) {
             match result {
                 Ok(()) => el.remove(),
-                Err(e) => el.set_inner_html(&format!("<p>Most Anything failed to start: {e:?}</p><p>A browser with WebGPU or WebGL2 is required.</p>")),
+                Err(e) => el.set_inner_html(&format!("<p>A.CBRN! Anything failed to start: {e:?}</p><p>A browser with WebGPU or WebGL2 is required.</p>")),
             }
         }
     });

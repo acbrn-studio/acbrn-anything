@@ -1,7 +1,7 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
-//! Native platform services for Most Anything: owned processes, file safety and program lookup.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+//! Native platform services for A.CBRN! Anything: owned processes, file safety and program lookup.
 //!
-//! Every external program Most Anything runs goes through [`process`]: stdin is closed or fed from
+//! Every external program A.CBRN! Anything runs goes through [`process`]: stdin is closed or fed from
 //! bytes we own, every run has wall and idle deadlines, output is capped and drained on threads,
 //! and the whole process group (Unix) or Job Object (Windows) is killed on timeout, cancel or drop.
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]

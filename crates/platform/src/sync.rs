@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 //! Locks that can't hang the app. Use [`Mutex`] here instead of `std::sync::Mutex` (clippy refuses
 //! the standard one): it has the same API, and it knows who holds what.
 //!
@@ -498,7 +498,7 @@ mod tracker {
         for (n, summary) in new {
             let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
             let path = dir.join(format!("lock-{stamp}-{n}.log"));
-            let text = format!("Most Anything lock report\n\n{summary}\n\nEverything holding or waiting on a lock now:\n{}\n", snapshot());
+            let text = format!("A.CBRN! Anything lock report\n\n{summary}\n\nEverything holding or waiting on a lock now:\n{}\n", snapshot());
             let saved = std::fs::create_dir_all(dir)
                 .map_err(|e| e.to_string())
                 .and_then(|()| crate::write_atomic_private(&path, text.as_bytes()).map_err(|e| e.message));

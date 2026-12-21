@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 //! Apps and games can't be photographed from outside the way a website can, so the brief asks the
 //! builder for a `--screenshot <file.png>` option (draw about 120 frames, save the screen, exit).
 //! [`ScreenshotCheck`] holds the build to it: it starts the finished program with that option,
@@ -14,7 +14,7 @@ use craft_anything_engine::workspace::Claim;
 use craft_anything_platform::process::Process;
 
 /// What every app and game brief asks for, so the check can see the result.
-pub const SCREENSHOT_CONTRACT: &str = "Give the program a `--screenshot <file.png>` option: start normally, draw about 120 frames, save the window's picture as a PNG to that file and exit. Most Anything runs it that way after each build to check the result, and a build without the option, or with a blank picture, doesn't pass. Try it yourself: run it with a file inside app/ (for example app/shots/now.png) and look at the picture.";
+pub const SCREENSHOT_CONTRACT: &str = "Give the program a `--screenshot <file.png>` option: start normally, draw about 120 frames, save the window's picture as a PNG to that file and exit. A.CBRN! Anything runs it that way after each build to check the result, and a build without the option, or with a blank picture, doesn't pass. Try it yourself: run it with a file inside app/ (for example app/shots/now.png) and look at the picture.";
 
 /// How long the program may take to start, draw and save its picture (or play its self-test).
 const RUN_LIMIT: Duration = Duration::from_secs(90);

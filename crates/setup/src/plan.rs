@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 //! Plan what setup would change, apply it transactionally, and uninstall what we own.
 
 use crate::clients::{Client, Format, Host, SERVER_NAME, clients, is_owned_entry};
@@ -15,7 +15,7 @@ pub struct PlanRequest {
     /// Client ids. Empty (and not `all_detected`) means "refresh the clients that already have our entry".
     pub clients: Vec<String>,
     pub all_detected: bool,
-    /// Program and args to register, e.g. `["/usr/local/bin/most-anything-cli", "mcp"]`.
+    /// Program and args to register, e.g. `["/usr/local/bin/acbrn-anything-cli", "mcp"]`.
     pub command: Vec<String>,
     /// Also install the skill into each selected client's skills folder.
     pub include_skill: bool,
@@ -86,11 +86,11 @@ pub fn backup_path(p: &Path) -> PathBuf {
     skill::backup_path(p)
 }
 
-/// The default registration: this machine's `most-anything-cli` plus `mcp`.
+/// The default registration: this machine's `acbrn-anything-cli` plus `mcp`.
 pub fn default_command() -> Result<Vec<String>, ToolError> {
     let p = craft_anything_platform::self_cli_path().ok_or_else(|| {
         ToolError::new(ErrorCode::EngineMissing, "Couldn't find craft-anything-cli.")
-            .with_remediation("Install Most Anything (the CLI ships next to the app), or pass its path explicitly.")
+            .with_remediation("Install A.CBRN! Anything (the CLI ships next to the app), or pass its path explicitly.")
     })?;
     Ok(vec![p.display().to_string(), "mcp".into()])
 }

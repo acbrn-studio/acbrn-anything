@@ -1,23 +1,23 @@
-# Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
-# Flatpak manifest for Most Anything, ready for a Flathub submission.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+# Flatpak manifest for A.CBRN! Anything, ready for a Flathub submission.
 #
 # Flatpak builds run offline, so the crate sources must be vendored first. From the repo root:
 #
 #   curl -fsSLO https://raw.githubusercontent.com/flatpak/flatpak-builder-tools/master/cargo/flatpak-cargo-generator.py
 #   python3 flatpak-cargo-generator.py Cargo.lock -o packaging/linux/flatpak/cargo-sources.json
-#   flatpak-builder --user --install --force-clean build-flatpak packaging/linux/flatpak/com.grupomostmexico.mostanything.yml
-#   flatpak run com.grupomostmexico.mostanything
+#   flatpak-builder --user --install --force-clean build-flatpak packaging/linux/flatpak/com.acbrn.anything.yml
+#   flatpak run com.acbrn.anything
 #
 # For Flathub, replace the `dir` source with a `git` source pinned to a release tag and commit.
-# The single-file .flatpak attached to each release comes from com.grupomostmexico.mostanything.bundle.yml,
+# The single-file .flatpak attached to each release comes from com.acbrn.anything.bundle.yml,
 # which repackages the prebuilt release binaries. Keep runtime-version and finish-args identical.
-id: com.grupomostmexico.mostanything
+id: com.acbrn.anything
 runtime: org.freedesktop.Platform
 runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
-command: most-anything
+command: acbrn-anything
 finish-args:
   # Display: Wayland first; X11 only when no Wayland compositor is running.
   - --socket=wayland
@@ -32,29 +32,29 @@ finish-args:
   - --filesystem=home:ro
   # The default folder for new projects (`default_projects_dir`), writable and made if missing;
   # the rest of home stays read-only (#505).
-  - --filesystem=xdg-documents/Most Anything:create
+  - --filesystem=xdg-documents/A.CBRN! Anything:create
   # AI backends (Anthropic, OpenAI, OpenRouter, local servers) and optional engine downloads.
   - --share=network
 build-options:
   append-path: /usr/lib/sdk/rust-stable/bin
 modules:
-  - name: most-anything
+  - name: acbrn-anything
     buildsystem: simple
     build-options:
       env:
-        CARGO_HOME: /run/build/most-anything/cargo
+        CARGO_HOME: /run/build/acbrn-anything/cargo
         CARGO_NET_OFFLINE: 'true'
     build-commands:
       - cargo --offline build --release --locked -p craft-anything -p craft-anything-cli
-      - install -Dm755 target/release/most-anything /app/bin/most-anything
-      - install -Dm755 target/release/most-anything-cli /app/bin/most-anything-cli
-      - install -Dm644 packaging/linux/com.grupomostmexico.mostanything.desktop /app/share/applications/com.grupomostmexico.mostanything.desktop
+      - install -Dm755 target/release/acbrn-anything /app/bin/acbrn-anything
+      - install -Dm755 target/release/acbrn-anything-cli /app/bin/acbrn-anything-cli
+      - install -Dm644 packaging/linux/com.acbrn.anything.desktop /app/share/applications/com.acbrn.anything.desktop
       - mkdir -p /app/share/icons && cp -R assets/app-icon/hicolor /app/share/icons/
       - >-
         version=$(awk '/^\[/{p=($0=="[workspace.package]");next} p&&$1=="version"{gsub(/[" ]/,"",$3);print $3;exit}' Cargo.toml);
         install -d /app/share/metainfo;
         sed -e "s/@VERSION@/$version/" -e "s/@DATE@/$(date -u +%Y-%m-%d)/"
-        packaging/linux/com.grupomostmexico.mostanything.metainfo.xml.in > /app/share/metainfo/com.grupomostmexico.mostanything.metainfo.xml
+        packaging/linux/com.acbrn.anything.metainfo.xml.in > /app/share/metainfo/com.acbrn.anything.metainfo.xml
     sources:
       - type: dir
         path: ../../..

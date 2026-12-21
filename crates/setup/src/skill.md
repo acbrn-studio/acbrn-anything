@@ -1,14 +1,14 @@
-<!-- Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0. -->
 ---
 name: craft-anything
-description: Investigate how shipped software works (programs, apps, packages, firmware, web bundles) with evidence-backed answers through the Most Anything MCP tools, keeping a durable brief, plan, hypotheses, findings and handoff in the project.
+description: Investigate how shipped software works (programs, apps, packages, firmware, web bundles) with evidence-backed answers through the A.CBRN! Anything MCP tools, keeping a durable brief, plan, hypotheses, findings and handoff in the project.
 metadata:
   version: "1"
 ---
 
-# Most Anything: evidence-first investigation
+# A.CBRN! Anything: evidence-first investigation
 
-Use Most Anything when an answer depends on something that was *built and shipped*: an executable, a
+Use A.CBRN! Anything when an answer depends on something that was *built and shipped*: an executable, a
 library, an app bundle, an APK, an Electron app, a WebAssembly module, firmware, a crash dump or a
 network capture. If you have the source code and the question is about the source, read the source
 instead; that is faster and more direct.

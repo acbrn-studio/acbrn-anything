@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 //! Settings: General (mode, theme, language), Engines (Ghidra, tool paths), AI, Builds (when a
 //! build is good enough, generated art), Plugins (MCP servers), Safety.
 
@@ -261,7 +261,7 @@ fn engines(app: &mut CraftApp, ui: &mut Ui) {
         },
     );
     ui.add_space(12.0);
-    row(ui, "Ghidra", "Adds its decompiler to Deep mode. Most Anything can download and set it up for you.", |ui| {
+    row(ui, "Ghidra", "Adds its decompiler to Deep mode. A.CBRN! Anything can download and set it up for you.", |ui| {
         crate::engine_ui::ghidra_status(app, ui);
     });
     row(
@@ -272,7 +272,7 @@ fn engines(app: &mut CraftApp, ui: &mut Ui) {
     );
     ui.label(RichText::new(crate::engine_ui::ghidra_memory_guide()).color(t.text_faint).size(theme::CAPTION));
     ui.add_space(8.0);
-    row(ui, "Ghidra folder", "Leave empty to use the one Most Anything sets up.", |ui| {
+    row(ui, "Ghidra folder", "Leave empty to use the one A.CBRN! Anything sets up.", |ui| {
         if path_field(ui, &mut app.settings.engines.ghidra.install_dir, "Ghidra folder", "managed") {
             app.settings_changed();
         }
@@ -848,7 +848,7 @@ fn plugins(app: &mut CraftApp, ui: &mut Ui) {
     ui.add(
         egui::Label::new(
             RichText::new(tr(
-                "Plugins add tools Most Anything offers as its own: MCP servers (a command or an address; read their tools after adding) or WebAssembly components (a .wasm file, which can't touch your files or the network).",
+                "Plugins add tools A.CBRN! Anything offers as its own: MCP servers (a command or an address; read their tools after adding) or WebAssembly components (a .wasm file, which can't touch your files or the network).",
             ))
             .color(t.text_faint)
             .size(theme::CAPTION),

@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 //! Browser tools over the Chrome DevTools Protocol (loopback CDP).
 //!
 //! Passive tools attach to a user-started browser (`--remote-debugging-port`) or, when asked,
@@ -24,7 +24,7 @@ pub fn specs() -> Vec<ToolSpec> {
             "web_browser_connect",
             "Connect to a browser",
             "Attach to a loopback CDP endpoint (a browser started with --remote-debugging-port) or launch a located Chromium headless, and report the product, protocol version and debuggable target count. A quick connectivity check before the other browser tools.",
-            "Check Most Anything can talk to a web browser for live inspection.",
+            "Check A.CBRN! Anything can talk to a web browser for live inspection.",
             Toolset::Browser,
             Effects::NETWORK_EVIDENCE.union(Effects::LAUNCHES_PROCESS),
             Requires::Nothing,

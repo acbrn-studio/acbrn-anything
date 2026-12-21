@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 //! The page: a welcome screen, drag and drop (and an Open button), then the answer.
 
 use crate::triage::{Look, MAX_BYTES, look};
@@ -81,7 +81,7 @@ impl Viewer {
                 ui.set_max_width(ui.available_width().min(860.0));
                 ui.add_space(24.0);
                 ui.horizontal(|ui| {
-                    ui.label(RichText::new("Most Anything").size(26.0).strong());
+                    ui.label(RichText::new("A.CBRN! Anything").size(26.0).strong());
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         if ui.button(RichText::new("Open a file…").size(15.0)).clicked() {
                             (self.open)();
@@ -103,7 +103,7 @@ impl Viewer {
                 } else {
                     card(ui, |ui| {
                         ui.label(
-                            "Drop a program, app, library or any file here. Most Anything tells you what it is, what it runs on and what it was made with.",
+                            "Drop a program, app, library or any file here. A.CBRN! Anything tells you what it is, what it runs on and what it was made with.",
                         );
                         ui.add_space(6.0);
                         ui.label(RichText::new("Everything happens in this page: your file is never uploaded.").color(TEXT_DIM));
@@ -117,7 +117,7 @@ impl Viewer {
                     )
                     .color(TEXT_DIM),
                 );
-                ui.hyperlink_to("Get the desktop app", "https://github.com/mapachstudio/most-anything/releases/latest");
+                ui.hyperlink_to("Get the desktop app", "https://github.com/acbrn-studio/acbrn-anything/releases/latest");
             });
         });
     }

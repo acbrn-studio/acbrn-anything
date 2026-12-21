@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 //! `doctor`: read-only health checks for the install, app registrations, skills, engines and the
 //! MCP server itself.
 
@@ -43,7 +43,7 @@ impl Check {
 pub struct DoctorRequest {
     /// Only these clients (ids); empty = every detected client.
     pub clients: Vec<String>,
-    /// The CLI to check and self-test; defaults to this machine's `most-anything-cli`.
+    /// The CLI to check and self-test; defaults to this machine's `acbrn-anything-cli`.
     pub cli_path: Option<PathBuf>,
     /// Checks computed elsewhere (e.g. AI backend reachability from the CLI).
     pub extra: Vec<Check>,
@@ -72,13 +72,13 @@ pub fn doctor(host: &Host, req: &DoctorRequest) -> DoctorReport {
     // The CLI binary.
     let cli = req.cli_path.clone().or_else(craft_anything_platform::self_cli_path);
     match &cli {
-        Some(p) if p.is_file() => checks.push(Check::new("binary", CheckStatus::Ok, format!("most-anything-cli is at {}", p.display()))),
-        Some(p) => checks.push(Check::new("binary", CheckStatus::Fail, format!("{} does not exist.", p.display())).fix("Reinstall Most Anything.")),
+        Some(p) if p.is_file() => checks.push(Check::new("binary", CheckStatus::Ok, format!("acbrn-anything-cli is at {}", p.display()))),
+        Some(p) => checks.push(Check::new("binary", CheckStatus::Fail, format!("{} does not exist.", p.display())).fix("Reinstall A.CBRN! Anything.")),
         None => checks.push(
-            Check::new("binary", CheckStatus::Fail, "most-anything-cli was not found.").fix("Install Most Anything; the CLI ships next to the desktop app."),
+            Check::new("binary", CheckStatus::Fail, "acbrn-anything-cli was not found.").fix("Install A.CBRN! Anything; the CLI ships next to the desktop app."),
         ),
     }
-    let on_path = craft_anything_platform::which_all("most-anything-cli");
+    let on_path = craft_anything_platform::which_all("acbrn-anything-cli");
     if on_path.len() > 1 {
         let list: Vec<String> = on_path.iter().map(|p| p.display().to_string()).collect();
         checks.push(
@@ -101,7 +101,7 @@ pub fn doctor(host: &Host, req: &DoctorRequest) -> DoctorReport {
         if !skill_dirs.contains(&c.skills_dir) {
             skill_dirs.push(c.skills_dir.clone());
         }
-        let setup_cmd = format!("most-anything-cli setup --client {}", c.id);
+        let setup_cmd = format!("acbrn-anything-cli setup --client {}", c.id);
         let text = match std::fs::read_to_string(&c.config) {
             Ok(t) => t,
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
@@ -129,9 +129,9 @@ pub fn doctor(host: &Host, req: &DoctorRequest) -> DoctorReport {
                 let desired = cli.as_ref().map(|p| c.desired_entry(&[p.display().to_string(), "mcp".into()]));
                 let program_ok = entry_command(&e).and_then(|v| v.into_iter().next()).is_some_and(|p| Path::new(&p).is_file());
                 if config::is_disabled(c, &text) {
-                    Check::new(name, CheckStatus::Warn, format!("{} lists Most Anything as disabled.", c.display)).fix(setup_cmd)
+                    Check::new(name, CheckStatus::Warn, format!("{} lists A.CBRN! Anything as disabled.", c.display)).fix(setup_cmd)
                 } else if config::entry_turned_off(c, &text) {
-                    Check::new(name, CheckStatus::Warn, format!("{} has Most Anything turned off (enabled = false).", c.display))
+                    Check::new(name, CheckStatus::Warn, format!("{} has A.CBRN! Anything turned off (enabled = false).", c.display))
                         .fix(format!("Set enabled = true (or remove it) under [mcp_servers.craft-anything] in {}.", c.config.display()))
                 } else if !program_ok {
                     Check::new(name, CheckStatus::Fail, format!("{} points to a craft-anything-cli that no longer exists.", c.display)).fix(setup_cmd)
@@ -149,9 +149,9 @@ pub fn doctor(host: &Host, req: &DoctorRequest) -> DoctorReport {
     for d in &skill_dirs {
         let name = format!("skill:{}", d.display());
         checks.push(match skill::inspect(d) {
-            SkillState::Current => Check::new(name, CheckStatus::Ok, "The Most Anything skill is installed and current."),
-            SkillState::Outdated => Check::new(name, CheckStatus::Warn, "The Most Anything skill is out of date.").fix("most-anything-cli setup --yes"),
-            SkillState::Missing => Check::new(name, CheckStatus::Info, "The Most Anything skill isn't installed here.").fix("most-anything-cli setup --yes"),
+            SkillState::Current => Check::new(name, CheckStatus::Ok, "The A.CBRN! Anything skill is installed and current."),
+            SkillState::Outdated => Check::new(name, CheckStatus::Warn, "The A.CBRN! Anything skill is out of date.").fix("acbrn-anything-cli setup --yes"),
+            SkillState::Missing => Check::new(name, CheckStatus::Info, "The A.CBRN! Anything skill isn't installed here.").fix("acbrn-anything-cli setup --yes"),
             SkillState::Foreign => Check::new(name, CheckStatus::Warn, "Another skill uses the craft-anything folder name."),
         });
     }
@@ -242,7 +242,7 @@ pub fn mcp_self_test(program: &str, args: &[String], timeout: Duration) -> Check
         .stdin_bytes(input.into_bytes())
         .timeout(timeout)
         .stdout_cap(32 * 1024 * 1024)
-        .label("most-anything-cli mcp")
+        .label("acbrn-anything-cli mcp")
         .run()
     {
         Ok(o) => o,

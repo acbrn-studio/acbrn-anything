@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Check the macOS release artifacts exactly as users download them:
 #
-#   $DIST/most-anything-<version>-macos-<arch>.dmg       signed, notarized, ticket stapled
+#   $DIST/acbrn-anything-<version>-macos-<arch>.dmg       signed, notarized, ticket stapled
 #   $DIST/craft-anything-cli-<version>-macos-<arch>.zip   (when apps/craft-anything-cli exists) unpacked here; the binary inside must be
 #                                                    Developer ID signed with the hardened runtime,
 #                                                    timestamped and notarized
@@ -37,8 +37,8 @@ case "$ARCH" in
   *) echo "unknown --arch $ARCH" >&2; exit 2 ;;
 esac
 
-DMG="$DIST/most-anything-$VERSION-macos-$ARCH.dmg"
-CLI_ZIP="$DIST/most-anything-cli-$VERSION-macos-$ARCH.zip"
+DMG="$DIST/acbrn-anything-$VERSION-macos-$ARCH.dmg"
+CLI_ZIP="$DIST/acbrn-anything-cli-$VERSION-macos-$ARCH.zip"
 IDENTITY="${MACOS_SIGN_IDENTITY:--}"
 STRICT=0
 if [ "$IDENTITY" != "-" ] && [ -n "${APPLE_ID:-}" ] && [ -n "${APPLE_PASSWORD:-}" ] && [ -n "${APPLE_TEAM_ID:-}" ]; then
@@ -79,16 +79,16 @@ for f in "${FILES[@]}"; do
   fi
 done
 
-WORK="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/most-anything-verify.XXXXXX")"
+WORK="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/acbrn-anything-verify.XXXXXX")"
 trap 'rm -rf "$WORK"' EXIT
 
 # ---- CLI zip (when apps/craft-anything-cli exists) ----------------------------------------------------
 if [ "$HAS_CLI" = 1 ]; then
   echo "==> $(basename "$CLI_ZIP")"
   ditto -x -k "$CLI_ZIP" "$WORK/cli"
-  CLI="$WORK/cli/most-anything-cli-$VERSION-macos-$ARCH/most-anything-cli"
+  CLI="$WORK/cli/acbrn-anything-cli-$VERSION-macos-$ARCH/acbrn-anything-cli"
   if [ ! -x "$CLI" ]; then
-    echo "error: $(basename "$CLI_ZIP") has no executable most-anything-cli-$VERSION-macos-$ARCH/most-anything-cli" >&2
+    echo "error: $(basename "$CLI_ZIP") has no executable acbrn-anything-cli-$VERSION-macos-$ARCH/acbrn-anything-cli" >&2
     exit 1
   fi
 
@@ -96,7 +96,7 @@ if [ "$HAS_CLI" = 1 ]; then
   for a in $WANT_ARCHS; do
     case " $archs " in
       *" $a "*) ;;
-      *) echo "error: most-anything-cli lacks $a (has: $archs)" >&2; exit 1 ;;
+      *) echo "error: acbrn-anything-cli lacks $a (has: $archs)" >&2; exit 1 ;;
     esac
   done
 
@@ -106,22 +106,22 @@ if [ "$HAS_CLI" = 1 ]; then
   printf '%s\n' "$details" | grep -E '^(Identifier|Format|CodeDirectory|Authority|Timestamp|TeamIdentifier)[= ]' || true
 
   printf '%s\n' "$details" | grep -Eq '^CodeDirectory .*flags=0x[0-9a-f]+\([^)]*runtime' \
-    || fail "most-anything-cli is not signed with the hardened runtime"
+    || fail "acbrn-anything-cli is not signed with the hardened runtime"
   printf '%s\n' "$details" | grep -q '^Authority=Developer ID Application:' \
-    || fail "most-anything-cli is not signed with a Developer ID Application identity"
+    || fail "acbrn-anything-cli is not signed with a Developer ID Application identity"
   printf '%s\n' "$details" | grep -q '^Timestamp=' \
-    || fail "most-anything-cli signature has no secure timestamp"
+    || fail "acbrn-anything-cli signature has no secure timestamp"
   if [ -n "${APPLE_TEAM_ID:-}" ]; then
     printf '%s\n' "$details" | grep -qx "TeamIdentifier=$APPLE_TEAM_ID" \
-      || fail "most-anything-cli is signed by a different team"
+      || fail "acbrn-anything-cli is signed by a different team"
   fi
   if gk="$(assess --assess --type install -vv "$CLI")"; then
     printf '%s\n' "$gk"
     printf '%s\n' "$gk" | grep -q 'source=Notarized Developer ID' \
-      || fail "Gatekeeper accepts most-anything-cli but not as notarized"
+      || fail "Gatekeeper accepts acbrn-anything-cli but not as notarized"
   else
     printf '%s\n' "$gk"
-    fail "Gatekeeper rejects most-anything-cli (not notarized?)"
+    fail "Gatekeeper rejects acbrn-anything-cli (not notarized?)"
   fi
   "$CLI" --version
 fi

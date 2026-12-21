@@ -1,5 +1,5 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
-//! The Most Anything engine: one session, one registry of tools, one way in.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+//! The A.CBRN! Anything engine: one session, one registry of tools, one way in.
 //!
 //! The desktop UI, the CLI, the MCP server and the built-in AI agent all call [`Engine::call`]
 //! with a tool id and JSON params. The engine checks availability and consent, runs the tool,
@@ -239,7 +239,7 @@ impl Engine {
 
     fn call_inner(&self, id: &str, params: Value, opts: CallOptions<'_>) -> Result<ToolOutput, ToolError> {
         let spec = *self.registry.get(id).ok_or_else(|| {
-            ToolError::invalid(format!("No tool named {id}")).with_remediation("List tools with `most-anything-cli commands` or the command palette.")
+            ToolError::invalid(format!("No tool named {id}")).with_remediation("List tools with `acbrn-anything-cli commands` or the command palette.")
         })?;
         // Stop works while waiting for the session, and a holder that looks stuck is an error here,
         // not a wait forever. Tools are long jobs: the label says so (they have their own deadlines).

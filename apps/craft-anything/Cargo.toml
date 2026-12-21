@@ -1,7 +1,7 @@
-# Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 [package]
 name = "craft-anything"
-description = "Most Anything: find out how any software works, then craft your own"
+description = "A.CBRN! Anything: find out how any software works, then craft your own"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -27,12 +27,12 @@ rfd = { workspace = true }
 wasm-plugins = ["craft-anything-engine/wasm-plugins"]
 
 [build-dependencies]
-# Icon + VERSIONINFO for most-anything.exe; build.rs only uses it when targeting Windows.
+# Icon + VERSIONINFO for acbrn-anything.exe; build.rs only uses it when targeting Windows.
 winresource = "0.1"
 
 [dev-dependencies]
 tempfile = "3"
 
 [[bin]]
-name = "most-anything"
+name = "acbrn-anything"
 path = "src/main.rs"

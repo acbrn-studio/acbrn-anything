@@ -1,5 +1,5 @@
-<!-- Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0. -->
-# Most Anything
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0. -->
+# A.CBRN! Anything
 
 The rules below are loaded into every session (imports). They are mandatory for every change: follow them
 without being asked, unless the person explicitly says otherwise for a specific task.

@@ -1,7 +1,7 @@
-# Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 [package]
 name = "craft-anything-web"
-description = "Most Anything in the browser: drop a file to see what it is (eframe web runner, WebGPU with WebGL2 fallback)"
+description = "A.CBRN! Anything in the browser: drop a file to see what it is (eframe web runner, WebGPU with WebGL2 fallback)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -11,7 +11,7 @@ publish = false
 workspace = true
 
 [[bin]]
-name = "most-anything-web"
+name = "acbrn-anything-web"
 path = "src/main.rs"
 
 [dependencies]

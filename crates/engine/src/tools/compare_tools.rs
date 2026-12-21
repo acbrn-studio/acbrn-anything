@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 //! Comparison and verification session tools: pure, in-process, no external engine.
 //!
 //! These compose evidence that other tools already produced (passed inline, as a
@@ -393,7 +393,7 @@ fn load_bundle(path: &str) -> Result<Vec<Rec>, ToolError> {
     let bytes = std::fs::read(&pb).map_err(|e| ToolError::io(pb.display(), e))?;
     let v: Value = serde_json::from_slice(&bytes).map_err(|e| ToolError::invalid(format!("not a bundle: {e}")))?;
     if v.get("format").and_then(Value::as_str) != Some(super::session_tools::BUNDLE_FORMAT) {
-        return Err(ToolError::invalid(format!("{path} is not a Most Anything evidence bundle")));
+        return Err(ToolError::invalid(format!("{path} is not a A.CBRN! Anything evidence bundle")));
     }
     let mut out = Vec::new();
     for r in v.get("records").and_then(Value::as_array).into_iter().flatten() {

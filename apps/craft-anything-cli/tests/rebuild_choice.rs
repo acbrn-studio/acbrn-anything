@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 //! `rebuild` picks the AI it was told to use: a run on an API backend must not add a coding agent.
 //! Each test gives the binary its own config, home and `PATH`, so the person's settings and the
 //! agents installed on the machine don't decide the result.
@@ -15,10 +15,10 @@ use std::time::Duration;
 /// Run the built CLI with only what the test gives it: no provider keys or installed agents leak in.
 fn cli(args: &[&str], config: &Path, home: &Path, bin: &Path) -> Output {
     let path = format!("{}:/usr/bin:/bin", bin.display());
-    Process::new(env!("CARGO_BIN_EXE_most-anything-cli"))
+    Process::new(env!("CARGO_BIN_EXE_acbrn-anything-cli"))
         .args(args)
         .env_clear()
-        .env("MOST_ANYTHING_CONFIG_DIR", config)
+        .env("ACBRN_ANYTHING_CONFIG_DIR", config)
         .env("HOME", home)
         .env("PATH", path)
         .timeout(Duration::from_secs(90))

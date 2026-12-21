@@ -1,5 +1,5 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
-//! `most-anything-cli`: every tool as a subcommand, the MCP server, setup, doctor and headless chat.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+//! `acbrn-anything-cli`: every tool as a subcommand, the MCP server, setup, doctor and headless chat.
 //!
 //! Exit codes: 0 success, 1 the operation failed (a structured error is printed), 2 usage error,
 //! 130 interrupted.
@@ -25,8 +25,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 pub static INTERRUPTED: AtomicBool = AtomicBool::new(false);
 
 #[derive(Debug, Parser)]
-#[command(name = "most-anything-cli", version, about = "Most Anything on the command line: every tool, the MCP server, setup and doctor.")]
-#[command(after_help = "Every tool is also a subcommand: `most-anything-cli commands` lists them, `most-anything-cli <tool> --help` shows its options.\n\
+#[command(name = "acbrn-anything-cli", version, about = "A.CBRN! Anything on the command line: every tool, the MCP server, setup and doctor.")]
+#[command(after_help = "Every tool is also a subcommand: `acbrn-anything-cli commands` lists them, `acbrn-anything-cli <tool> --help` shows its options.\n\
 When a tool has its own --format option (core-target-open, ...), --format after the tool name goes to the tool; pick the output with --output-format (or --format before the tool name). `report` has no format option of its own: use `report --html` for HTML.")]
 pub struct Cli {
     /// Output format. `--output-format` always means this, even after a tool that has its own `--format`.
@@ -59,18 +59,18 @@ pub enum Command {
         #[arg(long)]
         all_tools: bool,
         /// A folder where questions and approvals for the person are posted (`core_person_ask`,
-        /// `core_action_approve`); the Most Anything app answers them.
+        /// `core_action_approve`); the A.CBRN! Anything app answers them.
         #[arg(long)]
         inbox: Option<PathBuf>,
         /// Target metadata from the desktop (JSON); repeat for each target, active target last.
         #[arg(long = "target")]
         targets: Vec<String>,
     },
-    /// Connect Most Anything to your coding-agent apps.
+    /// Connect A.CBRN! Anything to your coding-agent apps.
     Setup(setup_cmd::SetupArgs),
     /// Check the install, registrations, engines, AI backends and the MCP server.
     Doctor(setup_cmd::DoctorArgs),
-    /// Remove Most Anything's registrations and skill from agent apps.
+    /// Remove A.CBRN! Anything's registrations and skill from agent apps.
     Uninstall(setup_cmd::UninstallArgs),
     /// List every tool.
     Commands,
@@ -106,7 +106,7 @@ pub enum Command {
     /// added while it works (printed as the hook's JSON; nothing when none wait).
     #[command(hide = true)]
     BuilderNotes { dir: PathBuf },
-    /// Run a tool by name: `most-anything-cli <tool> [path] [--key value] [--json '{..}' | @file.json | -]`.
+    /// Run a tool by name: `acbrn-anything-cli <tool> [path] [--key value] [--json '{..}' | @file.json | -]`.
     #[command(external_subcommand)]
     Tool(Vec<String>),
 }
@@ -155,7 +155,7 @@ fn init_logging() {
         }
         fn flush(&self) {}
     }
-    let level = match std::env::var("MOST_ANYTHING_LOG").unwrap_or_default().to_ascii_lowercase().as_str() {
+    let level = match std::env::var("ACBRN_ANYTHING_LOG").unwrap_or_default().to_ascii_lowercase().as_str() {
         "trace" => log::LevelFilter::Trace,
         "debug" => log::LevelFilter::Debug,
         "info" => log::LevelFilter::Info,
@@ -251,7 +251,7 @@ fn run(cli: Cli) -> u8 {
             let engine = match make_engine(cli.project.as_deref(), cli.deep_for_run()) {
                 Ok(e) => e,
                 Err(e) => {
-                    eprintln!("most-anything mcp: {}", e.message);
+                    eprintln!("acbrn-anything mcp: {}", e.message);
                     return 1;
                 }
             };
@@ -271,7 +271,7 @@ fn run(cli: Cli) -> u8 {
                 .map_err(|error| ToolError::invalid(format!("Invalid shared target: {error}")))
                 .and_then(|targets| engine.session().restore_targets(&targets));
             if let Err(error) = restored {
-                eprintln!("most-anything mcp: {}", error.message);
+                eprintln!("acbrn-anything mcp: {}", error.message);
                 return 1;
             }
             opts.all_tools |= *all_tools;
@@ -279,7 +279,7 @@ fn run(cli: Cli) -> u8 {
             match craft_anything_mcp::serve_stdio(engine, opts) {
                 Ok(()) => 0,
                 Err(e) => {
-                    eprintln!("most-anything mcp: {e}");
+                    eprintln!("acbrn-anything mcp: {e}");
                     1
                 }
             }
@@ -493,7 +493,7 @@ fn tool(cli: &Cli, args: &[String], f: Format) -> u8 {
         Err(e) => return fail(&e, f),
     };
     let Some(spec) = engine.registry().get(name).copied() else {
-        return usage(&format!("unknown command {name:?}. Run `most-anything-cli commands` to list tools, or --help for built-in commands."));
+        return usage(&format!("unknown command {name:?}. Run `acbrn-anything-cli commands` to list tools, or --help for built-in commands."));
     };
     let schema = engine.registry().input_schema(&spec);
     let tool_has_project = schema.pointer("/properties/project").is_some();

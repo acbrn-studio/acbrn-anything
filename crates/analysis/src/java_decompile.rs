@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 //! A best-effort decompiler from JVM bytecode to structured pseudo-Java.
 //!
 //! It runs a symbolic stack simulation over a method's instructions to recover expressions (field
@@ -695,7 +695,7 @@ fn base_limitations() -> Vec<Limitation> {
     vec![
         Limitation::new(
             "decompiler_inferred",
-            "This pseudo-Java is reconstructed from bytecode by Most Anything's built-in decompiler; it is a best guess, not the original source. The bytecode disassembly is the evidence.",
+            "This pseudo-Java is reconstructed from bytecode by A.CBRN! Anything's built-in decompiler; it is a best guess, not the original source. The bytecode disassembly is the evidence.",
         ),
         Limitation::new("generics_erased", "Generic type arguments are erased in bytecode and are not shown."),
         Limitation::new("names_and_types_inferred", "Local variables are named v0, v1, … (no debug names); their declared types are not reconstructed."),

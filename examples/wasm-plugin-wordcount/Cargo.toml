@@ -1,13 +1,13 @@
-# Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 [package]
 name = "wasm-plugin-wordcount"
 version = "0.1.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 publish = false
-description = "An example Most Anything WASM plugin: one tool that counts words."
+description = "An example A.CBRN! Anything WASM plugin: one tool that counts words."
 
-# Not part of the Most Anything workspace: it builds for wasm32-unknown-unknown on its own.
+# Not part of the A.CBRN! Anything workspace: it builds for wasm32-unknown-unknown on its own.
 [workspace]
 
 [lib]

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 # Smoke test for packaging/linux/AppRun: the AppImage's desktop integration writes
 # and refreshes the host .desktop entry and icons, is idempotent, honours the opt-out
 # and an unwritable HOME, and always launches the app.
@@ -9,24 +9,24 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
-APP_ID=com.grupomostmexico.mostanything
+APP_ID=com.acbrn.anything
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 # Fake AppDir with the real AppRun, .desktop template, icons, and a stub binary.
-APPDIR="$TMP/Most Anything.AppDir"
+APPDIR="$TMP/A.CBRN! Anything.AppDir"
 mkdir -p "$APPDIR/usr/bin"
 install -Dm755 "$HERE/AppRun" "$APPDIR/AppRun"
 install -Dm644 "$HERE/$APP_ID.desktop" "$APPDIR/usr/share/applications/$APP_ID.desktop"
 mkdir -p "$APPDIR/usr/share/icons"
 cp -R "$ROOT/assets/app-icon/hicolor" "$APPDIR/usr/share/icons/"
-printf '#!/bin/sh\necho "stub: $*"\n' >"$APPDIR/usr/bin/most-anything"
-chmod +x "$APPDIR/usr/bin/most-anything"
-printf '#!/bin/sh\necho "cli: $*"\n' >"$APPDIR/usr/bin/most-anything-cli"
-chmod +x "$APPDIR/usr/bin/most-anything-cli"
+printf '#!/bin/sh\necho "stub: $*"\n' >"$APPDIR/usr/bin/acbrn-anything"
+chmod +x "$APPDIR/usr/bin/acbrn-anything"
+printf '#!/bin/sh\necho "cli: $*"\n' >"$APPDIR/usr/bin/acbrn-anything-cli"
+chmod +x "$APPDIR/usr/bin/acbrn-anything-cli"
 
-APPIMAGE="$TMP/most-anything test.AppImage" # spaces on purpose: Exec must stay quoted
+APPIMAGE="$TMP/acbrn-anything test.AppImage" # spaces on purpose: Exec must stay quoted
 : >"$APPIMAGE"
 export APPIMAGE
 export HOME="$TMP/home"
@@ -76,7 +76,7 @@ grep -Fxq "Exec=\"$(readlink -f "$APPIMAGE")\" %F" "$DESKTOP" || fail "Exec not 
 
 # 6. Opt-out installs nothing.
 rm -rf "$XDG_DATA_HOME"
-MOST_ANYTHING_NO_DESKTOP_INTEGRATION=1 "$APPDIR/AppRun" >/dev/null || fail "opt-out launch exited non-zero"
+ACBRN_ANYTHING_NO_DESKTOP_INTEGRATION=1 "$APPDIR/AppRun" >/dev/null || fail "opt-out launch exited non-zero"
 [ ! -e "$XDG_DATA_HOME" ] || fail "opt-out still integrated"
 
 # 7. An unwritable data dir never blocks the launch.
@@ -104,13 +104,13 @@ out="$("$APPDIR/AppRun" --cli mcp --project "a b.cany")" || fail "--cli exited n
 [ "$out" = "cli: mcp --project a b.cany" ] || fail "--cli not routed to the CLI: $out"
 [ ! -e "$XDG_DATA_HOME" ] || fail "a CLI run integrated the desktop entry"
 
-# 11. Started through a link named most-anything-cli ($ARGV0), every argument goes to the CLI.
-out="$(ARGV0="/home/u/.local/bin/most-anything-cli" "$APPDIR/AppRun" --version)" || fail "ARGV0 route exited non-zero"
+# 11. Started through a link named acbrn-anything-cli ($ARGV0), every argument goes to the CLI.
+out="$(ARGV0="/home/u/.local/bin/acbrn-anything-cli" "$APPDIR/AppRun" --version)" || fail "ARGV0 route exited non-zero"
 [ "$out" = "cli: --version" ] || fail "ARGV0 not routed to the CLI: $out"
 [ ! -e "$XDG_DATA_HOME" ] || fail "an ARGV0 CLI run integrated the desktop entry"
 
 # 12. Any other name, or --cli later on the line, still starts the app.
-out="$(ARGV0="most-anything" "$APPDIR/AppRun" open --cli)" || fail "app launch exited non-zero"
+out="$(ARGV0="acbrn-anything" "$APPDIR/AppRun" open --cli)" || fail "app launch exited non-zero"
 [ "$out" = "stub: open --cli" ] || fail "app launch routed to the CLI: $out"
 
 echo "AppRun desktop integration and CLI routing ok"

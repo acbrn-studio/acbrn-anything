@@ -15,7 +15,7 @@
   timestamp server, ...). Optional overrides: WINDOWS_TIMESTAMP_URL, SIGNTOOL (path to signtool.exe).
 
 .EXAMPLE
-  pwsh packaging/windows/sign.ps1 dist/most-anything.exe dist/most-anything.msi
+  pwsh packaging/windows/sign.ps1 dist/acbrn-anything.exe dist/acbrn-anything.msi
 #>
 param(
   [Parameter(Mandatory = $true, ValueFromRemainingArguments = $true)]
@@ -55,8 +55,8 @@ if (-not $haveCert -and -not $haveAzure) {
 }
 
 $script:SignTool = Find-SignTool
-$common = @('sign', '/v', '/fd', 'SHA256', '/td', 'SHA256', '/d', 'Most Anything', '/du', 'https://github.com/mapachstudio/most-anything')
-$tmp = Join-Path ([IO.Path]::GetTempPath()) "most-anything-sign-$PID"
+$common = @('sign', '/v', '/fd', 'SHA256', '/td', 'SHA256', '/d', 'A.CBRN! Anything', '/du', 'https://github.com/acbrn-studio/acbrn-anything')
+$tmp = Join-Path ([IO.Path]::GetTempPath()) "acbrn-anything-sign-$PID"
 New-Item -ItemType Directory -Force -Path $tmp | Out-Null
 
 try {

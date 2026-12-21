@@ -1,7 +1,7 @@
-# Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 [package]
 name = "craft-anything-evidence"
-description = "Evidence records, canonical ids, confidence, unknowns and the error contract for Most Anything"
+description = "Evidence records, canonical ids, confidence, unknowns and the error contract for A.CBRN! Anything"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

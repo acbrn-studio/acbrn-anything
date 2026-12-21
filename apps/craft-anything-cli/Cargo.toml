@@ -1,7 +1,7 @@
-# Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 [package]
 name = "craft-anything-cli"
-description = "Most Anything on the command line: every tool, the MCP server, setup and doctor"
+description = "A.CBRN! Anything on the command line: every tool, the MCP server, setup and doctor"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -35,5 +35,5 @@ tempfile = "3"
 winresource = "0.1"
 
 [[bin]]
-name = "most-anything-cli"
+name = "acbrn-anything-cli"
 path = "src/main.rs"

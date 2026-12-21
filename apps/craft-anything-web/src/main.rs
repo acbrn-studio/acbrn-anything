@@ -1,5 +1,5 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
-//! Most Anything in the browser: a small viewer that tells you what a file is.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+//! A.CBRN! Anything in the browser: a small viewer that tells you what a file is.
 //!
 //! It runs only the wasm-safe crates (formats, analysis, evidence), entirely in the page: the file
 //! never leaves the browser. Native programs (ELF, PE, Mach-O, DOS) get the same plain-English
@@ -24,5 +24,5 @@ fn main() {
 
 #[cfg(not(target_arch = "wasm32"))]
 fn main() {
-    eprintln!("most-anything-web only runs in the browser: build it with `trunk build --release` in apps/craft-anything-web");
+    eprintln!("acbrn-anything-web only runs in the browser: build it with `trunk build --release` in apps/craft-anything-web");
 }

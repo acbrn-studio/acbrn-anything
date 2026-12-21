@@ -1,9 +1,9 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
-//! Connect Most Anything to coding-agent apps: detect them, plan the change, merge our MCP
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+//! Connect A.CBRN! Anything to coding-agent apps: detect them, plan the change, merge our MCP
 //! server entry into their config without disturbing anything else (comments included), back up,
 //! verify, roll back on failure, install our skill, check health (`doctor`) and uninstall.
 //!
-//! Typical flow (what `most-anything-cli setup` does):
+//! Typical flow (what `acbrn-anything-cli setup` does):
 //! ```no_run
 //! use craft_anything_setup::*;
 //! let host = Host::current();
