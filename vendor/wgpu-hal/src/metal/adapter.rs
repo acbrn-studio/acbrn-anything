@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 use objc2::rc::autoreleasepool;
 use objc2::runtime::{AnyObject, ProtocolObject, Sel};
 use objc2::{available, sel};
@@ -19,12 +19,12 @@ use crate::metal::QueueShared;
 
 use super::{OsFeatures, TimestampQuerySupport};
 
-/// The Metal language version to compile shaders with, as Most Anything needs it.
+/// The Metal language version to compile shaders with, as A.CBRN! Anything needs it.
 ///
 /// wgpu takes the version from the macOS version alone, but the system's Metal compiler may not
 /// accept it: on some Macs with older GPUs (OpenCore Legacy Patcher) macOS 15 expects Metal 3.2
 /// and the compiler stops at 3.1, so every shader fails and the device is lost (wgpu #10687,
-/// Most Anything #742). This compiles a tiny kernel with each version up to the OS's, highest
+/// A.CBRN! Anything #742). This compiles a tiny kernel with each version up to the OS's, highest
 /// first, and keeps the first one the compiler accepts. If none is accepted, the OS's version is
 /// kept, as before.
 fn accepted_msl_version(

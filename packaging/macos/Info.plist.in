@@ -7,13 +7,13 @@
   <key>CFBundleDevelopmentRegion</key>
   <string>en</string>
   <key>CFBundleDisplayName</key>
-  <string>Most Anything</string>
+  <string>A.CBRN! Anything</string>
   <key>CFBundleName</key>
-  <string>Most Anything</string>
+  <string>A.CBRN! Anything</string>
   <key>CFBundleExecutable</key>
-  <string>most-anything</string>
+  <string>acbrn-anything</string>
   <key>CFBundleIdentifier</key>
-  <string>com.grupomostmexico.mostanything</string>
+  <string>com.acbrn.anything</string>
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
   <key>CFBundlePackageType</key>
@@ -29,7 +29,7 @@
   <key>CraftAnythingBuildCommit</key>
   <string>@BUILD_SHA@</string>
   <key>CFBundleIconFile</key>
-  <string>Most Anything</string>
+  <string>A.CBRN! Anything</string>
   <key>LSApplicationCategoryType</key>
   <string>public.app-category.developer-tools</string>
   <!-- Must match MACOSX_DEPLOYMENT_TARGET in package.sh. Big Sur is the first release on
@@ -43,7 +43,7 @@
   <key>NSRequiresAquaSystemAppearance</key>
   <false/>
   <key>NSHumanReadableCopyright</key>
-  <string>Copyright © the ArtCraft Team and the Craft Anything contributors; modificaciones Copyright (c) 2026 Grupo MOST. MIT OR Apache-2.0.</string>
+  <string>Copyright © the ArtCraft Team and the Craft Anything contributors; modificaciones Copyright (c) 2026 A.CBRN! Creative Studio. MIT OR Apache-2.0.</string>
 
 </dict>
 </plist>

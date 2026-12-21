@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 //! Exercise the real exit-save path in a child whose global config directory is isolated.
 
 use craft_anything_ai::{AiConfig, AiHub, BackendConfig, BackendEntry, BackendKind, BackendOptions, Effort, KeyStore};
@@ -11,15 +11,15 @@ use std::{sync::Arc, time::Duration};
 /// Closing with pending app edits must preserve an AI selection committed since the app snapshot.
 #[test]
 fn exit_save_preserves_latest_ai_and_pending_app_settings() {
-    const CHILD: &str = "MOST_ANYTHING_EXIT_SAVE_TEST";
+    const CHILD: &str = "ACBRN_ANYTHING_EXIT_SAVE_TEST";
     let Some(dir) = std::env::var_os(CHILD) else {
         for busy in ["false", "true"] {
             let dir = tempfile::tempdir().unwrap();
             Process::new(std::env::current_exe().unwrap())
                 .args(["--exact", "exit_save_preserves_latest_ai_and_pending_app_settings", "--nocapture"])
                 .env(CHILD, dir.path())
-                .env("MOST_ANYTHING_CONFIG_DIR", dir.path())
-                .env("MOST_ANYTHING_EXIT_SAVE_BUSY", busy)
+                .env("ACBRN_ANYTHING_CONFIG_DIR", dir.path())
+                .env("ACBRN_ANYTHING_EXIT_SAVE_BUSY", busy)
                 .timeout(Duration::from_secs(30))
                 .run_checked()
                 .unwrap();
@@ -46,7 +46,7 @@ fn exit_save_preserves_latest_ai_and_pending_app_settings() {
     hub.add_backend_with(entry.clone(), None).unwrap();
     let mut latest_ai = engine.session().settings.ai.clone();
     assert_ne!(app.settings.ai, latest_ai);
-    if std::env::var("MOST_ANYTHING_EXIT_SAVE_BUSY").as_deref() == Ok("true") {
+    if std::env::var("ACBRN_ANYTHING_EXIT_SAVE_BUSY").as_deref() == Ok("true") {
         // A long tool holds the session until after shutdown returns, then commits newer AI data.
         entry.options.cli_model = Some("test/final".into());
         let mut config = AiConfig::from_table(&latest_ai).unwrap();

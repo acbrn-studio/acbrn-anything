@@ -1,7 +1,7 @@
-<!-- Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0. -->
 ---
 name: An idea
-about: Something Most Anything should do, study or make
+about: Something A.CBRN! Anything should do, study or make
 labels: idea
 ---
 

@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 //! How each agent CLI is driven: its arguments, the flags it must have, how its output stream
 //! reads, and anything it needs before a run (a sign-in check). Each is an [`AgentAdapter`]; an
 //! [`AgentAdapters`] registry maps agent ids to them, and an agent it doesn't know gets the plain
@@ -268,7 +268,7 @@ impl AgentAdapter for Plain {
 }
 
 /// Claude Code settings with one PostToolUse hook, run after every tool call: our CLI hands over
-/// the notes waiting in `dir` (`most-anything-cli builder-notes <dir>`). Paths use forward
+/// the notes waiting in `dir` (`acbrn-anything-cli builder-notes <dir>`). Paths use forward
 /// slashes and quotes so the hook's shell reads them the same on every platform.
 pub fn notes_hook_settings(cli: &str, dir: &std::path::Path) -> String {
     let fwd = |s: &str| s.replace('\\', "/");
@@ -420,9 +420,9 @@ impl AgentAdapter for ClaudeCode {
                     p.failure = Some(TurnFailure::new(FailureKind::ToolsUnavailable));
                     let status = server.get("status").and_then(Value::as_str).unwrap_or_default();
                     out.push(AgentEvent::Error {
-                        message: format!("Most Anything's tools did not start in Claude Code (server status: {status})."),
+                        message: format!("A.CBRN! Anything's tools did not start in Claude Code (server status: {status})."),
                         remediation: Some(
-                            "Check the Most Anything CLI and the agent failure log, then start a new build attempt after fixing the tool connection.".into(),
+                            "Check the A.CBRN! Anything CLI and the agent failure log, then start a new build attempt after fixing the tool connection.".into(),
                         ),
                         log: None,
                     });
@@ -652,7 +652,7 @@ pub fn claude_names_account(file: &std::path::Path) -> bool {
 /// Longest single request or reply in a handoff; a first brief runs to many thousands.
 const HANDOFF_ENTRY: usize = 1500;
 
-/// A Claude Code session read back as a handoff: the messages Most Anything sent and the text
+/// A Claude Code session read back as a handoff: the messages A.CBRN! Anything sent and the text
 /// the builder answered with, oldest first, leaving out tool calls, their results, thinking and
 /// side tasks. The newest are kept when it's longer than `max` characters.
 pub fn claude_handoff(saved: &str, max: usize) -> Option<String> {
@@ -669,7 +669,7 @@ pub fn claude_handoff(saved: &str, max: usize) -> Option<String> {
         match v.get("type").and_then(Value::as_str) {
             Some("user") => {
                 if let Some(t) = content.and_then(Value::as_str).filter(|t| !t.trim().is_empty()) {
-                    entries.push(format!("Most Anything asked you: {}", clip(t)));
+                    entries.push(format!("A.CBRN! Anything asked you: {}", clip(t)));
                 }
             }
             Some("assistant") => {
@@ -832,7 +832,7 @@ fn codex_tool_text(item: &Value, tool: &str, ours: bool) -> String {
     if ours && text.contains(CODEX_NEEDS_APPROVAL) {
         // The feed keeps 200 characters of a result, so the fix comes first and fits.
         return format!(
-            "Codex blocked {tool}: it can't ask for approval here. Fix: run `most-anything-cli setup --client codex --yes`, then retry. See docs/codex.md."
+            "Codex blocked {tool}: it can't ask for approval here. Fix: run `acbrn-anything-cli setup --client codex --yes`, then retry. See docs/codex.md."
         );
     }
     text

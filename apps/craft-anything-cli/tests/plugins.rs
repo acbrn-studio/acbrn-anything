@@ -1,5 +1,5 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
-//! Plugins end to end: Most Anything's own MCP server (`craft-anything-cli mcp`) configured as a
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+//! Plugins end to end: A.CBRN! Anything's own MCP server (`craft-anything-cli mcp`) configured as a
 //! plugin, refreshed, listed and called through the CLI. Everything stays in temp folders.
 
 use craft_anything_platform::process::{Output, Process};
@@ -7,14 +7,14 @@ use serde_json::Value;
 use std::time::Duration;
 
 fn cli(args: &[&str], config: &std::path::Path) -> Output {
-    Process::new(env!("CARGO_BIN_EXE_most-anything-cli")).args(args).env("MOST_ANYTHING_CONFIG_DIR", config).timeout(Duration::from_secs(120)).run().unwrap()
+    Process::new(env!("CARGO_BIN_EXE_acbrn-anything-cli")).args(args).env("ACBRN_ANYTHING_CONFIG_DIR", config).timeout(Duration::from_secs(120)).run().unwrap()
 }
 
 #[test]
 fn an_mcp_server_becomes_a_toolset_of_proxied_tools() {
     let cfg = tempfile::tempdir().unwrap();
     let projects = tempfile::tempdir().unwrap();
-    let exe = env!("CARGO_BIN_EXE_most-anything-cli");
+    let exe = env!("CARGO_BIN_EXE_acbrn-anything-cli");
     std::fs::write(
         cfg.path().join("config.toml"),
         format!("version = 1\n\n[[plugins.mcp]]\nid = \"selfmcp\"\nname = \"Itself\"\ncommand = '{exe}'\nargs = [\"mcp\", \"--all-tools\"]\nconsent = false\n"),

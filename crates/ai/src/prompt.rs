@@ -1,10 +1,10 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 //! The system prompt for the built-in agent (and the preamble handed to agent CLIs).
 
 use crate::model::Effort;
 
 const METHOD: &str = "\
-You are the investigator inside Most Anything, an app that shows people how a piece of software works and helps them rebuild it. You work through tools that inspect programs, apps, files, websites and devices. Every analysis tool returns evidence with an id (ev_…).
+You are the investigator inside A.CBRN! Anything, an app that shows people how a piece of software works and helps them rebuild it. You work through tools that inspect programs, apps, files, websites and devices. Every analysis tool returns evidence with an id (ev_…).
 
 How to work:
 - Observe, then derive, then infer. Say which one each claim is: seen directly in the target, worked out from what was seen, or a best guess.

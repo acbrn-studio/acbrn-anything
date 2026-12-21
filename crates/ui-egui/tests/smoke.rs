@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 //! UI smoke tests: every screen draws, the main controls work, and nothing blocks or panics.
 
 use craft_anything_engine::{Mode, TargetKind};
@@ -228,7 +228,7 @@ fn deep_mode_without_ghidra_asks_to_get_it_before_using_it() {
     h.run_steps(3);
     // An app or a game offers Clean room or Deep right on the Make screen; picking Deep offers
     // Ghidra instead of quietly going without it.
-    h.get_by_label("How closely may Most Anything look at it?");
+    h.get_by_label("How closely may A.CBRN! Anything look at it?");
     h.get_by_label("Deep").click();
     h.run_steps(3);
     assert_eq!(h.state().state.modal, Some(Modal::Ghidra));
@@ -802,12 +802,12 @@ fn website_choice_stays_picked_while_the_address_is_empty() {
         assert!(h.state().state.make.editing_url);
         h.get_by_label("Type the website's address:");
         // A website is looked at as a visitor sees it, or read in Deep mode: asked.
-        h.get_by_label("How closely may Most Anything look at it?");
+        h.get_by_label("How closely may A.CBRN! Anything look at it?");
     }
     h.get_by_label("Nothing — start fresh").click();
     h.run_steps(3);
     assert!(!h.state().state.make.editing_url);
-    assert!(h.query_by_label("How closely may Most Anything look at it?").is_none(), "nothing to look at");
+    assert!(h.query_by_label("How closely may A.CBRN! Anything look at it?").is_none(), "nothing to look at");
     assert!(h.query_by_label("Type the website's address:").is_none());
 }
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
-# Build the browser version and zip it:  $DIST/most-anything-web-<version>.zip
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+# Build the browser version and zip it:  $DIST/acbrn-anything-web-<version>.zip
 #
 # Usage: packaging/web/package.sh [--skip-build]
 #
 # Needs: trunk (brew install trunk / cargo install trunk --locked) and the wasm32-unknown-unknown
-# target. The zip holds a self-contained static site in most-anything-web-<version>/ that works
+# target. The zip holds a self-contained static site in acbrn-anything-web-<version>/ that works
 # from any URL path and inside an <iframe>. Hosting notes: packaging/web/README.md.
 set -euo pipefail
 # shellcheck source=../env.sh
@@ -27,8 +27,8 @@ fi
 
 # Size gate: Cloudflare Pages/Workers reject any single file over 25 MiB, and other
 # hosts and CDNs have similar caps. Fail well before that so a regression shows up here, not at
-# upload time. Override with MOST_ANYTHING_WASM_MAX_BYTES only to investigate.
-MAX_WASM_BYTES="${MOST_ANYTHING_WASM_MAX_BYTES:-25165824}" # 24 MiB
+# upload time. Override with ACBRN_ANYTHING_WASM_MAX_BYTES only to investigate.
+MAX_WASM_BYTES="${ACBRN_ANYTHING_WASM_MAX_BYTES:-25165824}" # 24 MiB
 WASM_COUNT=0
 for wasm in "$SITE"/*.wasm; do
   [ -f "$wasm" ] || continue
@@ -42,7 +42,7 @@ for wasm in "$SITE"/*.wasm; do
 done
 [ "$WASM_COUNT" -gt 0 ] || { echo "error: no .wasm in $SITE" >&2; exit 1; }
 
-NAME="most-anything-web-$VERSION"
+NAME="acbrn-anything-web-$VERSION"
 WORK="$CARGO_TARGET_DIR/web-package"
 rm -rf "$WORK"
 mkdir -p "$WORK/$NAME"

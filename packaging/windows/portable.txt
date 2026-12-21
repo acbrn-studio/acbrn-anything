@@ -1,7 +1,7 @@
-Most Anything portable mode
+A.CBRN! Anything portable mode
 
-While this file sits next to most-anything.exe, Most Anything keeps its settings, logs, projects
+While this file sits next to acbrn-anything.exe, A.CBRN! Anything keeps its settings, logs, projects
 index and engine store in the CraftAnythingData folder beside it, and writes nothing to %APPDATA%.
-Copy the whole folder to move Most Anything with its settings.
+Copy the whole folder to move A.CBRN! Anything with its settings.
 
-Delete this file to use the normal per-user settings folder (%APPDATA%\most-anything) instead.
+Delete this file to use the normal per-user settings folder (%APPDATA%\acbrn-anything) instead.

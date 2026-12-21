@@ -1,36 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Most Anything MSI (WiX Toolset v5: `dotnet tool install -g wix`, plus the UI and Util extensions:
+  A.CBRN! Anything MSI (WiX Toolset v5: `dotnet tool install -g wix`, plus the UI and Util extensions:
   `wix extension add -g WixToolset.UI.wixext/5.0.2 WixToolset.Util.wixext/5.0.2`). Built by package.ps1:
 
-    wix build most-anything.wxs -arch x64 -ext WixToolset.UI.wixext -ext WixToolset.Util.wixext
-      -culture en-US -loc most-anything.en-us.wxl -d Version=1.2.3 -d DisplayVersion=1.2.3-rc.1
+    wix build acbrn-anything.wxs -arch x64 -ext WixToolset.UI.wixext -ext WixToolset.Util.wixext
+      -culture en-US -loc acbrn-anything.en-us.wxl -d Version=1.2.3 -d DisplayVersion=1.2.3-rc.1
       -d BinDir=... -d IconPath=... -d BannerBmp=... -d DialogBmp=... -d HasCli=1 -o out.msi
 
   Per-machine install with a setup wizard that names the version: Welcome, install folder
-  (Program Files\Most Anything by default, remembered for upgrades), Ready, a progress page, and a
-  Finish page with a ticked "Launch Most Anything" box. Installs a Start Menu shortcut and an
-  App Paths entry (Win+R "most-anything"), plus most-anything-cli when HasCli=1. No file types are
-  claimed: Most Anything opens anything, so it never takes over another app's default.
+  (Program Files\A.CBRN! Anything by default, remembered for upgrades), Ready, a progress page, and a
+  Finish page with a ticked "Launch A.CBRN! Anything" box. Installs a Start Menu shortcut and an
+  App Paths entry (Win+R "acbrn-anything"), plus acbrn-anything-cli when HasCli=1. No file types are
+  claimed: A.CBRN! Anything opens anything, so it never takes over another app's default.
   `msiexec /qn` still installs silently.
 
-  UpgradeCode is fixed for Most Anything forever (generated once; never reuse another app's).
+  UpgradeCode is fixed for A.CBRN! Anything forever (generated once; never reuse another app's).
 -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
      xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
   <Package
-      Name="Most Anything"
-      Manufacturer="Grupo MOST"
+      Name="A.CBRN! Anything"
+      Manufacturer="A.CBRN! Creative Studio"
       Version="$(var.Version)"
       UpgradeCode="8F69A8B5-4384-479B-B3FF-93C5374BCA51"
       Scope="perMachine"
       Compressed="yes"
       Language="1033">
-    <SummaryInformation Description="Most Anything: find out how any software works" Manufacturer="Grupo MOST" />
+    <SummaryInformation Description="A.CBRN! Anything: find out how any software works" Manufacturer="A.CBRN! Creative Studio" />
     <!-- Same-version upgrades let successive pre-releases of one X.Y.Z replace each other
          (MSI versions are numeric, so 1.2.3-rc.1 and 1.2.3-rc.2 are both 1.2.3). -->
     <MajorUpgrade AllowSameVersionUpgrades="yes"
-        DowngradeErrorMessage="A newer version of Most Anything is already installed." />
+        DowngradeErrorMessage="A newer version of A.CBRN! Anything is already installed." />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
 
     <!-- MSI caches this icon using its Id as the filename. Advertised shortcuts to an
@@ -39,16 +39,16 @@
     <Property Id="ARPPRODUCTICON" Value="CraftAnythingIcon.exe" />
 
     <StandardDirectory Id="ProgramFiles6432Folder">
-      <Directory Id="INSTALLFOLDER" Name="Most Anything" />
+      <Directory Id="INSTALLFOLDER" Name="A.CBRN! Anything" />
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder" />
 
     <!-- An upgrade installs where the user put the previous version (written by CraftAnythingApp). -->
     <Property Id="INSTALLFOLDER">
-      <RegistrySearch Id="PreviousInstallFolder" Root="HKLM" Key="Software\Most Anything" Name="InstallDir" Type="raw" />
+      <RegistrySearch Id="PreviousInstallFolder" Root="HKLM" Key="Software\A.CBRN! Anything" Name="InstallDir" Type="raw" />
     </Property>
 
-    <Feature Id="Main" Title="Most Anything" Level="1">
+    <Feature Id="Main" Title="A.CBRN! Anything" Level="1">
       <ComponentGroupRef Id="CraftAnythingFiles" />
     </Feature>
 
@@ -66,12 +66,12 @@
     <WixVariable Id="WixUIDialogBmp" Value="$(var.DialogBmp)" />
 
     <!-- The full version (Version is numeric, so it drops a pre-release tag), shown on the wizard's
-         pages through most-anything.en-us.wxl. -->
+         pages through acbrn-anything.en-us.wxl. -->
     <Property Id="CraftAnythingVersion" Value="$(var.DisplayVersion)" />
 
     <!-- Finish page: say where to find the app, and offer to start it (ticked by default). -->
-    <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="Most Anything $(var.DisplayVersion) is installed. You can start it any time from the Start menu." />
-    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch Most Anything" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="A.CBRN! Anything $(var.DisplayVersion) is installed. You can start it any time from the Start menu." />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch A.CBRN! Anything" />
     <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
     <Property Id="WixShellExecTarget" Value="[#CraftAnythingExe]" />
     <!-- Runs in the wizard's own (unelevated) process, so the app starts as the user, not as admin. -->
@@ -81,22 +81,22 @@
   <Fragment>
     <ComponentGroup Id="CraftAnythingFiles" Directory="INSTALLFOLDER">
       <Component Id="CraftAnythingApp" Guid="60FCAC4D-3674-43B5-824E-D73D95F95627">
-        <File Id="CraftAnythingExe" Source="$(var.BinDir)\most-anything.exe" KeyPath="yes">
-          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="Most Anything"
+        <File Id="CraftAnythingExe" Source="$(var.BinDir)\acbrn-anything.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="A.CBRN! Anything"
               Description="Find out how any software works, then craft your own" WorkingDirectory="INSTALLFOLDER" Advertise="yes"
               Icon="CraftAnythingIcon.exe" IconIndex="0" />
         </File>
 
-        <!-- The "Open with" app list (any file) and the Run dialog (Win+R "most-anything"). -->
-        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\most-anything.exe" Name="FriendlyAppName" Value="Most Anything" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\most-anything.exe\shell\open\command" Value="&quot;[#CraftAnythingExe]&quot; &quot;%1&quot;" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\most-anything.exe" Value="[#CraftAnythingExe]" Type="string" />
-        <RegistryValue Root="HKLM" Key="Software\Most Anything" Name="InstallDir" Value="[INSTALLFOLDER]" Type="string" />
+        <!-- The "Open with" app list (any file) and the Run dialog (Win+R "acbrn-anything"). -->
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\acbrn-anything.exe" Name="FriendlyAppName" Value="A.CBRN! Anything" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\acbrn-anything.exe\shell\open\command" Value="&quot;[#CraftAnythingExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\acbrn-anything.exe" Value="[#CraftAnythingExe]" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\A.CBRN! Anything" Name="InstallDir" Value="[INSTALLFOLDER]" Type="string" />
       </Component>
 
 <?if $(var.HasCli) = 1 ?>
       <Component Id="CraftAnythingCli">
-        <File Id="CraftAnythingCliExe" Source="$(var.BinDir)\most-anything-cli.exe" KeyPath="yes" />
+        <File Id="CraftAnythingCliExe" Source="$(var.BinDir)\acbrn-anything-cli.exe" KeyPath="yes" />
       </Component>
 <?endif?>
     </ComponentGroup>

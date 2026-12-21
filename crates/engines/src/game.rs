@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 //! Game engines: which one a game was made with (from its files, nothing is run), which ones this
 //! computer can build with, and how to get one.
 //!
@@ -71,7 +71,7 @@ impl Found {
     }
 }
 
-/// An engine Most Anything can build a game with.
+/// An engine A.CBRN! Anything can build a game with.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Builder {
@@ -554,7 +554,7 @@ pub struct Places {
     /// Explicit Visual Studio or VC toolset directories (`VSINSTALLDIR`, `VCINSTALLDIR`, `VCToolsInstallDir`).
     pub vs_roots: Vec<PathBuf>,
     pub applications: Option<PathBuf>,
-    /// Most Anything's own engine store (where it puts Godot).
+    /// A.CBRN! Anything's own engine store (where it puts Godot).
     pub store: PathBuf,
     /// Look on PATH too (off in tests).
     pub use_path: bool,
@@ -791,7 +791,7 @@ fn has_msvc_compiler(toolset: &Path) -> bool {
 
 // ---- getting one ---------------------------------------------------------------------------------
 
-/// The Godot release Most Anything downloads.
+/// The Godot release A.CBRN! Anything downloads.
 pub const GODOT_VERSION: &str = "4.4.1-stable";
 /// Largest file unpacked from Godot's download: the macOS app's universal program is over the
 /// 256 MB other engines' files are held to (#100). The download is checked against Godot's own

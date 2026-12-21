@@ -1,11 +1,11 @@
-# Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 # .deb and .rpm packages (nfpm: https://nfpm.goreleaser.com). Run by package.sh, which stages
 # the file tree, substitutes its path for ${STAGE} (nfpm doesn't expand env vars in `src`),
 # drops the lines marked `#cli` when the workspace has no apps/craft-anything-cli, and exports VERSION,
-# NFPM_ARCH and MOST_ANYTHING_MAINTAINER.
+# NFPM_ARCH and ACBRN_ANYTHING_MAINTAINER.
 #
 #   nfpm package -f packaging/linux/nfpm.yaml -p deb -t dist/release/
-name: most-anything
+name: acbrn-anything
 arch: ${NFPM_ARCH}
 platform: linux
 version: ${VERSION}
@@ -14,8 +14,8 @@ version_schema: semver
 release: 1
 section: devel
 priority: optional
-maintainer: ${MOST_ANYTHING_MAINTAINER}
-vendor: Grupo MOST
+maintainer: ${ACBRN_ANYTHING_MAINTAINER}
+vendor: A.CBRN! Creative Studio
 license: MIT OR Apache-2.0
 description: |-
   Find out how any software works, then craft your own.
@@ -66,11 +66,11 @@ overrides:
       - xdg-desktop-portal
 
 contents:
-  - src: ${STAGE}/usr/bin/most-anything
-    dst: /usr/bin/most-anything
+  - src: ${STAGE}/usr/bin/acbrn-anything
+    dst: /usr/bin/acbrn-anything
     file_info: { mode: 0755 }
-  - src: ${STAGE}/usr/bin/most-anything-cli #cli
-    dst: /usr/bin/most-anything-cli #cli
+  - src: ${STAGE}/usr/bin/acbrn-anything-cli #cli
+    dst: /usr/bin/acbrn-anything-cli #cli
     file_info: { mode: 0755 } #cli
   - src: ${STAGE}/usr/share/
     dst: /usr/share/

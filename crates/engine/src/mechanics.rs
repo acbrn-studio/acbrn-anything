@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 //! `app/mechanics.json`: the numbers and rules that shape how a rebuild plays, in a form checks
 //! can read. The builder keeps it next to `app/MECHANICS.md` (the same values, written for
 //! people); the mechanics check reads it after each build. Its schema is published in
@@ -73,7 +73,7 @@ pub enum SheetProblem {
     TooLarge,
     /// Not JSON, or not this shape: the parser's reason.
     Unreadable(String),
-    /// Written for a newer Most Anything.
+    /// Written for a newer A.CBRN! Anything.
     Newer(u32),
     /// No values.
     Empty,

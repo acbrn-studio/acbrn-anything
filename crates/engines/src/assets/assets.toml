@@ -1,5 +1,5 @@
-# Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
-# The models Most Anything generates game assets with, and what each one costs (US dollars, the
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+# The models A.CBRN! Anything generates game assets with, and what each one costs (US dollars, the
 # provider's listed prices). `provider` names an asset provider in the registry (`fal`), and
 # `endpoint` is the model's address at that provider. The `[default]` table picks the model used
 # when Settings names none; `[assets] image_model` in config.toml picks another picture model by

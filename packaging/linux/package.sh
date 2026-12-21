@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
-# Build and package Most Anything for Linux (<arch> is x86_64 or aarch64, or riscv64 when cross-compiling):
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+# Build and package A.CBRN! Anything for Linux (<arch> is x86_64 or aarch64, or riscv64 when cross-compiling):
 #
-#   $DIST/most-anything-<version>-linux-<arch>.AppImage  any distro with glibc >= the build host's
-#   $DIST/most-anything-<version>-linux-<arch>.AppImage.zsync  delta updates (needs zsyncmake)
-#   $DIST/most-anything-<version>-linux-<arch>.deb       Debian, Ubuntu, Mint, Pop!_OS, ...
-#   $DIST/most-anything-<version>-linux-<arch>.rpm       Fedora, openSUSE, RHEL, ...
-#   $DIST/most-anything-<version>-linux-<arch>.tar.gz    plain FHS-style tree (bin/, share/)
+#   $DIST/acbrn-anything-<version>-linux-<arch>.AppImage  any distro with glibc >= the build host's
+#   $DIST/acbrn-anything-<version>-linux-<arch>.AppImage.zsync  delta updates (needs zsyncmake)
+#   $DIST/acbrn-anything-<version>-linux-<arch>.deb       Debian, Ubuntu, Mint, Pop!_OS, ...
+#   $DIST/acbrn-anything-<version>-linux-<arch>.rpm       Fedora, openSUSE, RHEL, ...
+#   $DIST/acbrn-anything-<version>-linux-<arch>.tar.gz    plain FHS-style tree (bin/, share/)
 #
 # craft-anything-cli is built and shipped next to craft-anything once apps/craft-anything-cli exists.
 #
@@ -24,7 +24,7 @@ set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 HERE="$ROOT/packaging/linux"
-APP_ID=com.grupomostmexico.mostanything
+APP_ID=com.acbrn.anything
 
 SKIP_BUILD=0
 FORMATS="appimage deb rpm tar"
@@ -44,10 +44,10 @@ case "$ARCH" in
   aarch64 | arm64) ARCH=aarch64; DEB_ARCH=arm64 ;;
   *) echo "unsupported architecture $ARCH" >&2; exit 2 ;;
 esac
-export MOST_ANYTHING_MAINTAINER="${MOST_ANYTHING_MAINTAINER:-Most Anything maintainers <soporte@grupomostmexico.com>}"
-BASENAME="most-anything-$VERSION-linux-$ARCH"
+export ACBRN_ANYTHING_MAINTAINER="${ACBRN_ANYTHING_MAINTAINER:-A.CBRN! Anything maintainers <soporte@acbrn.com>}"
+BASENAME="acbrn-anything-$VERSION-linux-$ARCH"
 
-echo "==> Most Anything $VERSION for Linux $ARCH ($FORMATS; ${BINS[*]})"
+echo "==> A.CBRN! Anything $VERSION for Linux $ARCH ($FORMATS; ${BINS[*]})"
 
 if [ "$SKIP_BUILD" = 0 ]; then
   (cd "$ROOT" && cargo build --release --locked "${CARGO_PKGS[@]}" ${CROSS_TARGET:+--target "$CROSS_TARGET"})
@@ -64,12 +64,12 @@ for bin in "${BINS[@]}"; do
 done
 install -Dm644 "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
 mkdir -p "$STAGE/usr/share/metainfo"
-sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$MOST_ANYTHING_BUILD_DATE/g" \
+sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$ACBRN_ANYTHING_BUILD_DATE/g" \
   "$HERE/$APP_ID.metainfo.xml.in" >"$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
 mkdir -p "$STAGE/usr/share/icons"
 cp -R "$ROOT/assets/app-icon/hicolor" "$STAGE/usr/share/icons/"
-mkdir -p "$STAGE/usr/share/doc/most-anything"
-copy_docs "$STAGE/usr/share/doc/most-anything"
+mkdir -p "$STAGE/usr/share/doc/acbrn-anything"
+copy_docs "$STAGE/usr/share/doc/acbrn-anything"
 
 if command -v desktop-file-validate >/dev/null; then
   desktop-file-validate "$STAGE/usr/share/applications/$APP_ID.desktop"
@@ -105,7 +105,7 @@ fi
 
 # ---- AppImage -----------------------------------------------------------------------------------
 if has appimage; then
-  APPDIR="$WORK/Most Anything.AppDir"
+  APPDIR="$WORK/A.CBRN! Anything.AppDir"
   cp -R "$STAGE" "$APPDIR"
   mv "$APPDIR/usr/share/doc" "$WORK/doc-unused"
   # AppRun is a script, not a symlink: it installs the .desktop entry and icons into
@@ -136,8 +136,8 @@ if has appimage; then
   # file and fetch only the blocks that changed in a newer release, through the .zsync published
   # next to each AppImage on GitHub Releases. `latest` is the newest published release that is
   # not a pre-release. A fork's builds point at its own releases through GITHUB_REPOSITORY.
-  REPO="${GITHUB_REPOSITORY:-mapachstudio/most-anything}"
-  UPDATE_INFO="gh-releases-zsync|${REPO%%/*}|${REPO#*/}|latest|most-anything-*-linux-$ARCH.AppImage.zsync"
+  REPO="${GITHUB_REPOSITORY:-acbrn-studio/acbrn-anything}"
+  UPDATE_INFO="gh-releases-zsync|${REPO%%/*}|${REPO#*/}|latest|acbrn-anything-*-linux-$ARCH.AppImage.zsync"
   # Extract-and-run: works without FUSE (containers, CI). The output embeds the static runtime,
   # so users don't need libfuse2 either. With zsyncmake on the host (CI installs the zsync
   # package) appimagetool also writes the .zsync, into its working directory, hence the cd.

@@ -2,17 +2,17 @@
 <!-- AppStream metadata (software centres, Flathub). Template: package.sh and the Flatpak
      manifest substitute @VERSION@ and @DATE@ from Cargo.toml and the build date. -->
 <component type="desktop-application">
-  <id>com.grupomostmexico.mostanything</id>
+  <id>com.acbrn.anything</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT OR Apache-2.0</project_license>
-  <name>Most Anything</name>
+  <name>A.CBRN! Anything</name>
   <summary>Find out how any software works, then craft your own</summary>
   <developer id="ai.storyteller">
-    <name>Grupo MOST</name>
+    <name>A.CBRN! Creative Studio</name>
   </developer>
   <description>
     <p>
-      Most Anything shows anyone how a piece of software works, with answers backed by evidence,
+      A.CBRN! Anything shows anyone how a piece of software works, with answers backed by evidence,
       then helps them rebuild it. Open a program, an app, a file or a website and get a plain
       explanation of what it is, what it does and how it is put together.
     </p>
@@ -24,8 +24,8 @@
       <li>Every action is a tool, scriptable from a CLI and an MCP server</li>
     </ul>
   </description>
-  <launchable type="desktop-id">com.grupomostmexico.mostanything.desktop</launchable>
-  <icon type="stock">com.grupomostmexico.mostanything</icon>
+  <launchable type="desktop-id">com.acbrn.anything.desktop</launchable>
+  <icon type="stock">com.acbrn.anything</icon>
   <!-- Only url types known to appstream 0.15 (Ubuntu 22.04, where CI validates): no vcs-browser. -->
   <categories>
     <category>Development</category>
@@ -48,7 +48,7 @@
     <control>pointing</control>
   </supports>
   <provides>
-    <binary>most-anything</binary>
+    <binary>acbrn-anything</binary>
   </provides>
   <content_rating type="oars-1.1"/>
   <releases>

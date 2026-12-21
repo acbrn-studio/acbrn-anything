@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 //! Projects (`*.cany` folders): evidence, unknowns, annotations and notes that survive restarts.
 //!
 //! Layout:
@@ -40,8 +40,8 @@ pub fn read_project_meta(text: &str) -> Result<ProjectMeta, ToolError> {
         Some(v) => v.as_integer().and_then(|n| u32::try_from(n).ok()).ok_or_else(|| bad(format!("format_version ({v}) isn't a whole number")))?,
     };
     if found > FORMAT_VERSION {
-        return Err(ToolError::unsupported(format!("This project was made by a newer Most Anything (format {found})."))
-            .with_remediation("Update Most Anything to open it."));
+        return Err(ToolError::unsupported(format!("This project was made by a newer A.CBRN! Anything (format {found})."))
+            .with_remediation("Update A.CBRN! Anything to open it."));
     }
     let reached = upgrade(&mut table, found, FIRST_FORMAT, FORMAT_STEPS).map_err(bad)?;
     table.insert("format_version".into(), toml::Value::Integer(reached.into()));

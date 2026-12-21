@@ -1,8 +1,8 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 //! Frida instrumentation, driven through the Frida command-line tools (`frida`, `frida-ps`,
 //! `frida-ls-devices`) located via [`craft_anything_engines::locate`] — never a native binding.
 //!
-//! A "session" here is Most Anything's own managed record of an attach/spawn intent, held in the
+//! A "session" here is A.CBRN! Anything's own managed record of an attach/spawn intent, held in the
 //! session's process memory (not the binary session) and keyed by a generated id. Scripts are
 //! executed by invoking the Frida CLI for a bounded window with closed stdin, capped output and a
 //! deadline, so an instrumentation run can never hang the app. Running a script executes foreign

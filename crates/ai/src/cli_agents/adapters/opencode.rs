@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Anything. Obra original: Craft Anything del equipo ArtCraft (https://github.com/storytold/craft-anything), Apache-2.0.
 //! OpenCode (`opencode run`). Without `run` its first argument names the folder to open, so a
 //! prompt given on its own was read as a folder and every run stopped at once (#32).
 
@@ -16,12 +16,12 @@ impl AgentAdapter for OpenCode {
         true
     }
 
-    /// Native model selection cannot yet carry this run's Most Anything MCP server.
+    /// Native model selection cannot yet carry this run's A.CBRN! Anything MCP server.
     fn check_native_options(&self, options: &BackendOptions) -> Result<(), ToolError> {
         if options.cli_model.is_some() || options.cli_thinking.is_some() {
             return Err(ToolError::new(
                 ErrorCode::BadSettings,
-                "OpenCode's native model/thinking selection cannot yet connect this run's Most Anything tools.",
+                "OpenCode's native model/thinking selection cannot yet connect this run's A.CBRN! Anything tools.",
             )
             .with_remediation("For a local OpenCode run, clear the model and thinking selection and enable ACP, or choose another AI. Native MCP configuration is not implemented yet."));
         }
@@ -173,7 +173,7 @@ mod tests {
     use super::*;
 
     fn args(builder: bool, options: &BackendOptions) -> Vec<String> {
-        let mcp = McpCommand { command: "most-anything-cli".into(), args: vec!["mcp".into()], notes: None };
+        let mcp = McpCommand { command: "acbrn-anything-cli".into(), args: vec!["mcp".into()], notes: None };
         OpenCode.args(&ArgsCx { options, prompt: "make a game", preamble: "PRE ", mcp: &mcp, resume: None, builder, reads_checked: false, question: false })
     }
 

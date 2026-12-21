@@ -199,12 +199,12 @@ pub fn which_in(name: &str, path: Option<OsString>) -> Vec<PathBuf> {
     out
 }
 
-/// File name of the command-line binary (`most-anything-cli`, plus `.exe` on Windows).
+/// File name of the command-line binary (`acbrn-anything-cli`, plus `.exe` on Windows).
 pub fn cli_file_name() -> String {
-    format!("most-anything-cli{}", std::env::consts::EXE_SUFFIX)
+    format!("acbrn-anything-cli{}", std::env::consts::EXE_SUFFIX)
 }
 
-/// Absolute path of the installed `most-anything-cli`: this executable when it is the CLI, else
+/// Absolute path of the installed `acbrn-anything-cli`: this executable when it is the CLI, else
 /// a sibling of this executable (the desktop app ships next to it), else the first one on `PATH`.
 pub fn self_cli_path() -> Option<PathBuf> {
     let name = cli_file_name();
@@ -226,7 +226,7 @@ pub fn self_cli_path() -> Option<PathBuf> {
             }
         }
     }
-    which("most-anything-cli")
+    which("acbrn-anything-cli")
 }
 
 #[cfg(windows)]
